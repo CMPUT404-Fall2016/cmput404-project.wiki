@@ -6,5 +6,6 @@ To Do: <br>
     2.Build the simple server <br>
     3.Build the Post and Author Object, Have them in DB <br>
     4.Build Login <br>
-Next Week We will make the UML for basic Objects like "Post" and "Author" <br>
+<br>
+**Next Week We will make the UML for basic Objects like "Post" and "Author" ** <br>
 
