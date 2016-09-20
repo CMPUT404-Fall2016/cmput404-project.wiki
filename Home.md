@@ -1,9 +1,9 @@
 9.20
 **We decide to use flask**
   
-To Do:
+To Do: <br>
     1.Go through the Flask Tutorial <br>
-    2.Build the simple server
-    3.Build the Post and Author Object, Have them in DB
-    4.Build Login
+    2.Build the simple server <br>
+    3.Build the Post and Author Object, Have them in DB <br>
+    4.Build Login <br>
 
