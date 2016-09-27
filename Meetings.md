@@ -10,13 +10,13 @@ Next Week We will make the UML for basic Objects like 'Post' and 'Author' <br>
 
 
 Date: 9.27
-**We Discussed global picture of our project**
-**We Got The Most Of Database Setup ideas Done**
-**We Agreed on most of the Single Server Requirements **
+**We discussed the global picture of our project**
+**We got the most Of database setup decisions Done**
+**We discussed most of the single server requirements**
   
 To Do: <br>
-    1.Set Up Database Based On What We Discussed<br>
-    2.Setting Up the flask, Implement basics <br> 
+    1.Set up database based on what we discussed<br>
+    2.Setting up fresh flask project, implement basic stuff <br> 
 
 <br>
-Next Week We will discuss implementation details <br> 
+Next Week We will discuss project implementation details <br> 
