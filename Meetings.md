@@ -1,4 +1,4 @@
-Date: 9.20
+Date: 9.20 <br>
 **We decide to use flask**
   
 To Do: <br>
@@ -9,7 +9,7 @@ To Do: <br>
 Next Week We will make the UML for basic Objects like 'Post' and 'Author' <br> 
 
 
-Date: 9.27
+Date: 9.27 <br>
 **We discussed the global picture of our project** <br>
 **We got the most Of database setup decisions Done** <br>
 **We discussed most of the single server requirements** <br>
