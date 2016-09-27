@@ -10,9 +10,9 @@ Next Week We will make the UML for basic Objects like 'Post' and 'Author' <br>
 
 
 Date: 9.27
-**We discussed the global picture of our project**
-**We got the most Of database setup decisions Done**
-**We discussed most of the single server requirements**
+**We discussed the global picture of our project** <br>
+**We got the most Of database setup decisions Done** <br>
+**We discussed most of the single server requirements** <br>
   
 To Do: <br>
     1.Set up database based on what we discussed<br>
