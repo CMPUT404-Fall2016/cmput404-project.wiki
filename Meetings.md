@@ -16,7 +16,7 @@ Date: 9.27 <br>
   
 To Do: <br>
     1.Set up database based on what we discussed<br>
-    2.Setting up fresh flask project, implement basic stuff <br> 
+    2.Starting our fresh flask project, implement some basic stuff <br> 
 
 <br>
 Next Week We will discuss project implementation details <br> 
