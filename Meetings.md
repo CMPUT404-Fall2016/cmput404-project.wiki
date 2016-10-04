@@ -20,3 +20,19 @@ To Do: <br>
 
 <br>
 Next Week We will discuss project implementation details <br> 
+
+
+Date: 10.4 <br>
+**We discussed project implementations** <br>
+**We Went through the SQL schema** <br>
+**We divide into 2 groups**<br>
+
+To Do: <br>
+    1. Randy and Boyuan will implement model based on the schema <br>
+    2. Randy and Boyuan are in group1(Posts, Comments, Images and URLs). <br>
+    3. Touqir and Brandom are in group2(Author, Author Relationships, Friend Request and Servers). <br>
+    4. Weiling and Brandom are in charge of front end stuff. <br>
+    5. If time permits, Do test cases. <br>
+
+<br>
+Next week we will talk about progress. <br>
