@@ -35,4 +35,7 @@ To Do: <br>
     5. If time permits, Do test cases. <br>
 
 <br>
-Next week we will talk about progress. <br>
+
+Date: 10.11 <br>
+**Meeting canceled** <br>
+**Next week we will talk about progress.** <br>
