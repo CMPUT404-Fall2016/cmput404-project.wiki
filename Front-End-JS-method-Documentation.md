@@ -1,4 +1,3 @@
-# Front-End JS Documentation
 ## Overview
 Soirée uses a custom front-end client that loads user data with AJAX requests. Each page consists of a base HTML file and runs JS scripts to load the components into templates to render to the client.
 
