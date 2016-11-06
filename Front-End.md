@@ -47,3 +47,8 @@ If a GitHub username is supplied by the author, the events returned from `sendAJ
 
 ## login-check.js
 Used in every page that requires authentication (all except login.html). Searches the cookies for the authentication information required by the server and if none is found, the user is redirected to login.html.
+
+***
+
+## navbar-load.js
+Used in every page that except login.html. Loads the data stored in navbar.html and appends it to the DOM, such that every page uses a common navigation bar for extensibility purposes.
