@@ -200,5 +200,96 @@ An Example request:
     }'
 ******************************************************************************************
 
+##Posts, Comments API
 
+
+1 - To get the posts marked as public on the server, send a GET request to:
+
+    http://service/posts
+
+(Can include query like “?page=X&size=Y”, where X and Y are non negative integers)
+
+
+2 - To get the posts visible to the currently authenticated user, send a GET request to 
+
+    http://service/author/posts
+    
+(Can include query like “?page=X&size=Y”, where X and Y are non negative integers)
+
+
+3 - To get the posts made by author with {AUTHOR_ID} visible to the currently authenticated user, send a GET request to 
+
+    http://service/author/{AUTHOR_ID}/posts
+
+(Can include query like “?page=X&size=Y”, where X and Y are non negative integers)
+
+
+4 - To get the post with {POST_ID} send a GET request to 
+
+    http://service/posts/{POST_ID}
+
+The response from the server will be a JSON object with the following format:
+
+
+    {
+        “query”	    :    “posts”,									
+        “count”	    :    str(Z),  (where Z is a non negative integer indicating the number of posts)  
+        “size”	    :    str(W),  (W = Y if Y is in the request query, otherwise W = 5)	
+        “next”	    :    “.../posts?page=X+1”, (This field doesn’t exist if page X is the last page)
+        “previous   :    “.../posts?page=X-1”,  (This field doesn’t exist if X == 0) 
+        “posts”	    :    [
+            {
+                “title”           :	String(64),	
+                “source”	  :	“”,
+                “origin”	  :	“”,		
+                “description”     :	String(128),
+                “contentType”     :	“text/plain” or “text/markdown”,
+                “content”         :	String(800),
+                “author”          : 	{
+	            “id”              :    uuid, (Author ID)
+                    “host”	      :    “url for server”,
+                    “displayName”     :    String(60),
+                    “url”	      :    “url for author info”,
+                    “github”          :    “url for github”
+                                        },
+                “categories”      :	[“abram bear”],
+                “count”	          :	C,    (C is a non negative integer representing the number of comments for this post)
+                “size”            :       5,
+                “next”	          :       “.../comments”, (url for this post’s comments)
+                “comments”	  :	 [
+                    {
+                        “author”          :    {
+	                    “id”          :   uuid, (Author ID)
+	                    “host”        :   “url for server”,
+                            “displayName” :   String(60),
+                            “url”         :   “url for author info”,
+                            “github”      :   “url for github”
+	                                       },
+		        “comment”     :    String(800),
+		        “contentType” :    “text/markdown”,
+		        “published”   :    "Tue, 22 Nov…”
+                        “id”          :    uuid (comment id)
+	            },...
+                                         ],
+                “published”	 :       "Tue, 22 Nov 2016 04:18:37 GMT",   
+	        “id”		 :	 uuid,    (ID of the Post)
+                “visibility”	 :	 one of “PUBLIC”, “FOAF”, “FRIENDS”, “PRIVATE” and “SERVERONLY”
+            },...
+        	         ]
+    }
+	
+
+5 - To get the comments in the post with {POST_ID} send a GET request to 
+
+    http://service/posts/{POST_ID}/comments
+
+
+The above requests can be postfixed with a page query in the form “?page=X&size=Y”, where X and Y are non negative integers) for pagination. 
+
+For example,
+
+    GET    .../posts           (Server assumes page = X = 0, size = Y = 5)
+    GET    .../posts?page=X    (Server assumes size = Y = 5)  
+    GET    .../posts?size=Y    (Server assumes page = X = 0)
+    GET    .../posts?page=X&size=Y
 
