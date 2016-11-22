@@ -199,3 +199,121 @@ An Example request:
                   ]
     }'
 ******************************************************************************************
+
+
+
+
+Posts, Comments API
+
+
+To get the posts marked as public on the server
+    Send a GET request to http://service/posts 
+    (Can include query like “?page=X&size=Y”, where X and Y are non negative integers)
+
+
+To get the posts visible to the currently authenticated user
+Send a GET request to http://service/author/posts
+    (Can include query like “?page=X&size=Y”, where X and Y are non negative integers)
+
+
+To get the posts made by author with {AUTHOR_ID} visible to the currently authenticated user
+Send a GET request to http://service/author/{AUTHOR_ID}/posts
+    (Can include query like “?page=X&size=Y”, where X and Y are non negative integers)
+
+
+      For 1, 2, 3
+The request to the server will be similar to one of the following four:
+
+
+Get    .../posts    (Server assumes page = X = 0, size = Y = 5)
+Get    .../posts?page=X    (Server assumes size = Y = 5)  
+Get    .../posts?size=Y    (Server assumes page = X = 0)
+Get    .../posts?page=X&size=Y
+
+
+The response from the server will be a JSON object with the following format:
+
+
+{
+    “query”    :    “posts”,                                    
+    “count”    :    Z,  (where Z is a non negative integer indicating the number of posts)  
+                “size”    :    W,  (W = Y if Y is given in the query, otherwise W = 5)    
+        “next”    :    “.../posts?page=X+1”, (This field doesn’t exist if page X is the last page)
+                “previous”    :    “.../posts?page=X-1”,  (This field doesn’t exist if X == 0) 
+        “posts”    :    [
+         {
+             “title”                        :    String(64),    
+             “source”        :    “”,
+             “origin”        :    “”,        
+             “description”        :    String(128),
+             “contentType”        :    “text/plain” or “text/markdown”,
+             “content”         :    String(800),
+             “author”                  :     {
+                        “id”        :    uuid, (Author ID)
+                        “host”    :    “url for server”,
+                                                                “displayName”  :  String(60),
+                                                                “url”        :    “url for author info”,
+                                                                “github”    :    “url for github”
+                    },
+             “categories”        :    [“abram bear”],
+             “count”        :    C,    (C is a non negative integer    representing the number of comments for this post)
+             “size”            :           5,
+             “next”            :           “.../comments”,
+             “comments”        :    [
+    {
+                                    “author”  :  {
+                                      “Id”: uuid, (Author ID)
+                                      “host”:“url for server”,
+                                                                              “displayName”:String(60),
+                                                                              “url”:“url for author info”,
+                                                                              “github”:“url for github”
+                                               },
+                            “comment”  :  String(800),
+                            “contentType” :“text/markdown”,
+                                    “published”  :  
+                                                                    “id”         :       uuid (comment id)
+                        },...
+]
+     “published”        :           
+     “id”            :    uuid,    (ID of the Post)
+             “visibility”        :    one of “PUBLIC”, “FOAF”, “FRIENDS”, “PRIVATE” and “SERVERONLY”
+         },...
+     ]
+}
+    
+
+
+
+
+
+
+
+
+
+
+
+
+To get the post with {POST_ID}
+Send a GET request to http://service/posts/{POST_ID}
+
+
+
+
+
+
+
+
+
+
+To get the comments in the post with {POST_ID}
+Send a GET request to http://service/posts/{POST_ID}/comments
+    (Can include query like “?page=X&size=Y”, where X and Y are non negative integers)
+
+
+
+
+
+
+To post a comment to the post with {POST_ID}
+Send a POST request to http://service/posts/{POST_ID}/comments
+
