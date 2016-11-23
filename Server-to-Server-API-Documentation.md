@@ -288,8 +288,10 @@ The above requests can be postfixed with a page query in the form “?page=X&siz
 
 For example,
 
-    GET    .../posts           (Server assumes page = X = 0, size = Y = 5)
-    GET    .../posts?page=X    (Server assumes size = Y = 5)  
-    GET    .../posts?size=Y    (Server assumes page = X = 0)
-    GET    .../posts?page=X&size=Y
+    GET    .../comments           (Server assumes page = X = 0, size = Y = 5)
+    GET    .../comments?page=X    (Server assumes size = Y = 5)  
+    GET    .../comments?size=Y    (Server assumes page = X = 0)
+    GET    .../comments?page=X&size=Y
+
+
 
