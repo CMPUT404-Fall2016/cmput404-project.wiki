@@ -357,3 +357,6 @@ If target server don't have visibility: 403 Forbidden
             "message":"Comment not allowed"
     }
 
+Note:	In the example-article.json, there’s that weird FOAF interface. But I don’t use that, because that logic is bad in my opinion. I provide with the correct list of posts or comments in all of the APIs. You don’t need to check their visibility in your end.
+
+Note2:  For server-to-server authentication, the database will store the server URL and their own username and password. Every time  the foreign server sends a request, AUTHENTICATION HEADER has to be included (a base 64 encoded string of the username and password).
