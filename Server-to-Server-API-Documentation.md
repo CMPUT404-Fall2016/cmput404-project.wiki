@@ -293,5 +293,67 @@ For example,
     GET    .../comments?size=Y    (Server assumes page = X = 0)
     GET    .../comments?page=X&size=Y
 
+The response from the server will be a JSON object with the following format:
 
+{
+	"query": "comments",
+    	"count": str(Z),  (where Z is a non negative integer indicating the number of posts)
+    	"size": str(W),  (W = Y if Y is in the request query, otherwise W = 5)
+        "next": ".../posts/{post_id}/comments?page=X+1", (This field doesn’t exist if page X is the last page)
+    	"previous": ".../posts/{post_id}/comments?page=-1", (This field doesn’t exist if X == 0) 
+        "comments":[{
+        	"author":{
+                	"id": uuid, (Author ID),
+                	"host":"Server URL",
+                	"displayName": String(60)
+        	},
+        	"comment": String(800),
+                "contentType" : "text/markdown",
+       		"published"  :  "Tue, 22 Nov…",
+                "id"      :   uuid (comment id)
+        }]
+}
+
+
+
+6 - To make a comment in the post with {POST_ID} send a POST request to 
+
+    http://service/posts/{POST_ID}/comments
+
+The body required from your server will be a JSON object with the following format:
+
+{
+	"query": "addComment",
+	"post":".../posts/zzzzz", (the post will be "zzzzz")
+	"comment":{
+	    "author":{
+		   "id": uuid, (Author ID),
+		   "host": "Server URL",
+		   "displayName": String(60),
+		   "url": "YOUR_URL/author/AUTHOR_UUID",  (url to the authors information)
+		   "github": "http://github.com/gjohnson"    ( HATEOS url for Github API)
+	   },
+	   "comment": String(800),
+	   "contentType":"text/x-markdown",
+	   "published":"Tue, 22 Nov 2016 04:18:37 GMT",
+	   "guid": UUID   (Comment UUID)
+	}
+}
+
+
+The response from the server will be a JSON object plus a 200 OK with the following format:
+
+{
+	"query": "addComment",
+        "success":true,
+        "message":"Comment Added"
+}
+
+If target server don't have visibility: 403 Forbidden
+
+{
+	"query": "addComment",
+        "success":false,
+        "message":"Comment not allowed"
+}
 
