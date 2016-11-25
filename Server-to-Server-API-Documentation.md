@@ -93,7 +93,7 @@ An equivalent JSON Request body:
     
     '{
       "query": "friends", 
-      # "authors": ["f091f3f49c4f4f46bec2e1eb8f903f06", "00949b15598c4eb7bcfe111e4562cbfa"]
+      "authors": ["f091f3f49c4f4f46bec2e1eb8f903f06", "00949b15598c4eb7bcfe111e4562cbfa"]
     }'
 
 
