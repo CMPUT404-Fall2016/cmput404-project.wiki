@@ -82,14 +82,14 @@ When user click on the post tab this loads the post made by the current user.
 This also fall deletepost function.
 
 ```function delepost() {...}```
-This send an AJax request that delete the post selected by the user. Used DELETE /posts/<postid>.
+This send an AJax request that delete the post selected by the user. Used DELETE /posts/(postid).
 
 ***
 
 ## authordata.js
 Called in authorpage.html
 On load this loads the profile data of the current search users
-This send an AJAX request of GET /author/<author id>. and GET /friends/<myid>/<theirid> to
+This send an AJAX request of GET /author/(author id). and GET /friends/(myid)/(theirid) to
 check if they are friend or not to display the add friend button. Calls the changebtn function.
 
 ```function changebtn() {...}```
@@ -100,7 +100,7 @@ This get this user's posts that is the currently available to the login user.
 
 ```function afriendone() {...}```
 This function get the user info of both the login user and the user the login user in viewing.
-It uses GET /author/<authorid>
+It uses GET /author/(authorid)
 After getting the information it calls afreindtwo().
 
 ```function afriendtwo(result) {...}```
@@ -112,7 +112,7 @@ to send the friend request to the other user.
 ## friendsdata.js
 Called in friendspage.html
 This js file is used to get the friendrequest and the friend of the login user.
-The data is from GET /author/<authorid>
+The data is from GET /author/(authorid)
 This create button to call unfriendauthor() to unfriend user locally
 
 ```$("#reqtab").click(function(e) {...}```
@@ -125,7 +125,7 @@ The accept button uses POST /acceptFriendRequest where the body was gotten from 
 Used to acceptfriend. send POST /acceptFriendRequest. (NOT USED)
 
 ```$("#fdtab").click(function(e) {...}```
-This loads the friends the login user has. It uses GET /author/<authorid>.
+This loads the friends the login user has. It uses GET /author/(authorid).
 This also create the unfriendbutton. Which calls unfriendauthor()
 
 ```function unfriendauthor() {...}```
@@ -155,7 +155,7 @@ Sends an Ajax request with `method` (GET or POST) with request body `message` to
 ***
 
 ## post.js
-Fetch the post and the comment. With GET /posts/<postid> and GET /posts/<postid>/comments
+Fetch the post and the comment. With GET /posts/(postid) and GET /posts/(postid)/comments
 
 ```$("#comment-submit").click(function (e) {...}```
 Sumbit the comment to the post with POST /makePost
