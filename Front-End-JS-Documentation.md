@@ -110,23 +110,17 @@ to send the friend request to the other user.
 ***
 
 ## friendsdata.js
-Called in friendspage.html
-This js file is used to get the friendrequest and the friend of the login user.
-The data is from GET /author/(authorid)
-This create button to call unfriendauthor() to unfriend user locally
+Called in friendspage.html. This js file is used to get the friendrequest and the friend of the login user. The data is from GET /author/(authorid). It also create button to call unfriendauthor() to unfriend user locally
 
 ```$("#reqtab").click(function(e) {...}```
-When the user go to the request tab, this gets the request that was send to the user.
-It uses GET /getFriendRequests
-User can accept the friend request by clicking on the Accept button.
-The accept button uses POST /acceptFriendRequest where the body was gotten from the previous GET.
+When the user go to the request tab, this gets the request that was send to the user. It uses GET /getFriendRequests
+User can accept the friend request by clicking on the Accept button. The accept button uses POST /acceptFriendRequest where the body was gotten from the previous GET.
 
-```function acceptfriend() {...}```
-Used to acceptfriend. send POST /acceptFriendRequest. (NOT USED)
+```function acceptfriend() {...} (NOT Called)```
+Used to acceptfriend. send POST /acceptFriendRequest.
 
 ```$("#fdtab").click(function(e) {...}```
-This loads the friends the login user has. It uses GET /author/(authorid).
-This also create the unfriendbutton. Which calls unfriendauthor()
+This loads the friends the login user has. It uses GET /author/(authorid). Then it create the unfriendbutton, which calls unfriendauthor()
 
 ```function unfriendauthor() {...}```
 This function is called in the button from $("#fdtab").click(function(e) {...} and on load.
@@ -135,9 +129,7 @@ This function uses POST /unFriend where the body is data from localStorage.
 ***
 
 ## index.js
-Called in index.html
-On ready it get the post available for view using GET /author/posts
-It also get the github activity using the github api
+Called in index.html On ready it get the post available for view using GET /author/posts. It also get the github activity using the github api
 
 ```$("#post-submit").click(function(e) {...}```
 This creates the post the user input. It uses POST /posts where the body is from the form in html.
@@ -146,8 +138,7 @@ Commonmark is used for markdown.
 ***
 
 ## utilitie.js
-This is load in all page except login.html
-It load the navbar in all the html page and it has the sendAJAX function.
+This is load in all page except login.html. It load the navbar in all the html page and it has the sendAJAX function.
 
 ```function sendAJAX(method, url, message, callback) {...}```
 Sends an Ajax request with `method` (GET or POST) with request body `message` to the endpoint at `url`. If there is a callback function. It is sent through an `XMLHttpRequest` and upon success it passes the response body to the `callback` if there is one. It also include a custom header.
