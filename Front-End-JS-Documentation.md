@@ -78,30 +78,24 @@ This js is use in profilepage.html. It is used to get the post made my the curre
 When user click on the profile tab this clear the html in the posts tab.
 
 ```$("#posttab").click(function(e) {...}```
-When user click on the post tab this loads the post made by the current user.
-This also fall deletepost function.
+When user click on the post tab this loads the post made by the current user. Then it create a deletepost button for each post, which calls deletepost() 
 
 ```function delepost() {...}```
-This send an AJax request that delete the post selected by the user. Used DELETE /posts/(postid).
+This send an AJax request that delete the post selected by the user. Use DELETE /posts/(postid).
 
 ***
 
 ## authordata.js
-Called in authorpage.html
-On load this loads the profile data of the current search users
-This send an AJAX request of GET /author/(author id). and GET /friends/(myid)/(theirid) to
-check if they are friend or not to display the add friend button. Calls the changebtn function.
+Called in authorpage.html. On load this loads the profile data of the current search users. It send an AJAX request of GET /author/(author id) to get author data and GET /friends/(myid)/(theirid) to check if they are friend or not to display the add friend button. Calls the changebtn() function.
 
 ```function changebtn() {...}```
-This change the visibility of the add friend button.
+This function change the visibility of the add friend button.
 
 ```$("#posttabs").click(function(e) {...}``` 
 This get this user's posts that is the currently available to the login user.
 
 ```function afriendone() {...}```
-This function get the user info of both the login user and the user the login user in viewing.
-It uses GET /author/(authorid)
-After getting the information it calls afreindtwo().
+This function get the user info of both the login user and the user the login user in viewing. It uses GET /author/(authorid). After getting the information it calls afreindtwo(result) with the response from the ajax result.
 
 ```function afriendtwo(result) {...}```
 This function uses the result of afriendone to make the request body to use POST /friendrequest 
