@@ -145,7 +145,12 @@ Fetch the post and the comment. With GET /posts/(postid) and GET /posts/(postid)
 ```$("#comment-submit").click(function (e) {...}```
 Sumbit the comment to the post with POST /makePost
 
+***
 
+## explore.js
+This is called in explore.html. It is used to get all the public post that is available to the server. On load it uses the function loadPosts().
 
+```function loadPosts() {...}```
+This function loads the public posts with GET /posts. Then it loads the results into a post-container and display it into the explore.html.
 
 
